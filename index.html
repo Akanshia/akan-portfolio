@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akanshia · teal & vanilla glow</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "EB Garamond", serif;
+        background: #d9efe9; /* soft teal breeze background */
+        color: #2c3e3b;
+        line-height: 1.5;
+        position: relative;
+        min-height: 100vh;
+      }
+
+      /* ----- scattered cartoon computers (very faint, vanilla brown tint) ----- */
+      .computer-ghost {
+        position: absolute;
+        font-size: 4rem;
+        opacity: 0.08;
+        pointer-events: none;
+        user-select: none;
+        z-index: 0;
+        font-family: "Segoe UI", "Arial", sans-serif;
+        color: #8b6f4c;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+
+      .computer-ghost:hover {
+        opacity: 0.15;
+        transform: scale(1.1) rotate(5deg);
+        pointer-events: auto;
+      }
+
+      .c1 {
+        top: 120px;
+        left: 3%;
+        transform: rotate(-5deg);
+      }
+      .c2 {
+        top: 700px;
+        right: 2%;
+        transform: rotate(8deg);
+      }
+      .c3 {
+        top: 1400px;
+        left: 5%;
+        transform: scaleX(-1);
+      }
+      .c4 {
+        top: 1950px;
+        right: 4%;
+        transform: rotate(-12deg);
+      }
+      .c5 {
+        top: 2600px;
+        left: 7%;
+      }
+      .c6 {
+        bottom: 100px;
+        right: 5%;
+        transform: rotate(15deg);
+      }
+      .c7 {
+        top: 400px;
+        right: 8%;
+        transform: rotate(20deg);
+        font-size: 4.5rem;
+      }
+      .c8 {
+        bottom: 250px;
+        left: 10%;
+        transform: rotate(-10deg);
+        font-size: 3.8rem;
+      }
+
+      .content-wrap {
+        position: relative;
+        z-index: 2;
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+
+      /* ----- navigation with emojis and glowing border ----- */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.2rem 2rem;
+        background: #ffffff;
+        border: 1px solid #c6ad82;
+        margin: 1.5rem 2rem 0 2rem;
+        border-radius: 12px 12px 0 0;
+        box-shadow: 0 2px 6px rgba(139, 111, 76, 0.08);
+        transition: box-shadow 0.3s ease, border-color 0.3s ease;
+      }
+
+      nav:hover {
+        box-shadow: 0 0 15px rgba(139, 111, 76, 0.4),
+          0 4px 12px rgba(139, 111, 76, 0.2);
+        border-color: #8b6f4c;
+      }
+
+      .logo {
+        font-weight: 700;
+        font-size: 1.8rem;
+        letter-spacing: -0.5px;
+        color: #8b6f4c;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-size: 1.3rem;
+        font-weight: 500;
+        color: #1e3b3b;
+        transition: color 0.2s ease, border-bottom 0.2s ease,
+          transform 0.2s ease;
+        padding-bottom: 4px;
+        border-bottom: 1px solid transparent;
+        text-transform: capitalize;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-links a:hover {
+        color: #8b6f4c;
+        border-bottom-color: #8b6f4c;
+        transform: translateY(-1px);
+      }
+
+      .nav-emoji {
+        display: inline-block;
+        transition: transform 0.2s ease, filter 0.2s ease, color 0.2s ease;
+        font-size: 1.5rem;
+        line-height: 1;
+      }
+
+      .nav-links a:hover .nav-emoji {
+        transform: scale(1.25) rotate(3deg);
+        filter: drop-shadow(0 0 6px #8b6f4c);
+        color: #8b6f4c;
+      }
+
+      /* ----- sections with glowing border ----- */
+      section {
+        background: #fffcf5;
+        border: 1px solid #c6ad82;
+        border-radius: 20px;
+        margin: 1.8rem 2rem;
+        padding: 2.8rem 3rem;
+        box-shadow: 0 6px 12px rgba(139, 111, 76, 0.05);
+        transition: box-shadow 0.3s ease, transform 0.2s ease,
+          border-color 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      section:hover {
+        box-shadow: 0 0 20px rgba(139, 111, 76, 0.3),
+          0 8px 18px rgba(139, 111, 76, 0.15);
+        border-color: #8b6f4c;
+      }
+
+      /* inner decorative cartoons (subtle) */
+      .section-computer {
+        position: absolute;
+        font-size: 5rem;
+        opacity: 0.2;
+        color: #8b6f4c;
+        pointer-events: none;
+        user-select: none;
+        z-index: 1;
+        transform: rotate(5deg);
+        transition: transform 0.4s ease, opacity 0.4s ease;
+      }
+
+      section:hover .section-computer {
+        opacity: 0.25;
+        transform: rotate(8deg) scale(1.02);
+      }
+
+      .sc1 {
+        bottom: 15px;
+        right: 25px;
+        transform: rotate(10deg);
+      }
+      .sc2 {
+        top: 20px;
+        left: 20px;
+        transform: rotate(-8deg);
+        font-size: 4rem;
+      }
+      .sc3 {
+        bottom: 30px;
+        left: 40px;
+        transform: rotate(-15deg);
+      }
+      .sc4 {
+        top: 40px;
+        right: 30px;
+        transform: rotate(12deg);
+        font-size: 4.2rem;
+      }
+      .sc5 {
+        bottom: 10px;
+        right: 60px;
+        transform: rotate(20deg);
+      }
+      .sc6 {
+        top: 15px;
+        left: 60px;
+        transform: rotate(-5deg);
+        font-size: 3.8rem;
+      }
+
+      /* step-head (titlebar) with glowing border */
+      .step-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid #e1d3bd;
+        padding-bottom: 0.6rem;
+        position: relative;
+        z-index: 2;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .step-head:hover {
+        border-bottom-color: #8b6f4c;
+        box-shadow: 0 4px 8px -4px rgba(139, 111, 76, 0.3);
+      }
+
+      .step-number {
+        background: #f7efe3;
+        color: #8b6f4c;
+        font-weight: 700;
+        font-size: 1.4rem;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 1px solid #c6ad82;
+        transition: background 0.2s ease, transform 0.2s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .step-number:hover {
+        background: #8b6f4c;
+        color: white;
+        transform: scale(1.05);
+        box-shadow: 0 0 12px rgba(139, 111, 76, 0.5);
+      }
+
+      .step-title {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #8b6f4c;
+        text-transform: capitalize;
+      }
+
+      /* Flex container for section content + image */
+      .section-content {
+        display: flex;
+        align-items: flex-start;
+        gap: 2rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      .main-content {
+        flex: 1;
+      }
+
+      .section-image {
+        flex: 0 0 auto;
+        background: #f7efe3;
+        border: 3px solid #c6ad82;
+        border-radius: 20px;
+        padding: 1rem;
+        box-shadow: 0 8px 16px rgba(139, 111, 76, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(1deg);
+        transition: transform 0.3s ease, box-shadow 0.3s ease,
+          border-color 0.3s ease;
+        max-width: 200px;
+      }
+
+      .section-image:hover {
+        transform: rotate(0deg) scale(1.03);
+        box-shadow: 0 0 20px rgba(139, 111, 76, 0.4),
+          0 12px 24px rgba(139, 111, 76, 0.3);
+        border-color: #8b6f4c;
+      }
+
+      .section-image svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* Profile specific layout (reusing same style) */
+      .profile-container {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      .profile-text {
+        flex: 1;
+      }
+
+      .workspace-svg {
+        flex: 0 0 auto;
+        background: #f7efe3;
+        border: 3px solid #c6ad82;
+        border-radius: 20px;
+        padding: 1.2rem;
+        box-shadow: 0 8px 16px rgba(139, 111, 76, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(1deg);
+        transition: transform 0.3s ease, box-shadow 0.3s ease,
+          border-color 0.3s ease;
+        max-width: 280px;
+      }
+
+      .workspace-svg:hover {
+        transform: rotate(0deg) scale(1.03);
+        box-shadow: 0 0 20px rgba(139, 111, 76, 0.4),
+          0 12px 24px rgba(139, 111, 76, 0.3);
+        border-color: #8b6f4c;
+      }
+
+      .workspace-svg svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .home-name {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: #1e3b3b;
+        margin-bottom: 0.75rem;
+      }
+
+      .home-name span {
+        color: #8b6f4c;
+      }
+
+      .summary {
+        font-size: 1.3rem;
+        color: #2b4a4a;
+      }
+
+      /* Buttons */
+      .button-cluster {
+        margin: 2rem 0 0.5rem 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      .button-cluster input[type="radio"] {
+        display: none;
+      }
+
+      .button-cluster label {
+        padding: 0.8rem 2rem;
+        background: #f7efe3;
+        border: 1px solid #8b6f4c;
+        border-radius: 60px;
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: #1e3b3b;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        letter-spacing: 0.3px;
+        text-transform: capitalize;
+        transform: translateY(0);
+      }
+
+      .button-cluster label:hover {
+        background: #8b6f4c;
+        color: white;
+        border-color: #8b6f4c;
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 10px 18px rgba(139, 111, 76, 0.25);
+      }
+
+      .button-cluster input[type="radio"]:checked + label {
+        background: #8b6f4c;
+        color: white;
+        border-color: #8b6f4c;
+        box-shadow: 0 6px 12px rgba(139, 111, 76, 0.25);
+        transform: translateY(-2px);
+      }
+
+      .info-box {
+        display: none;
+        margin-top: 2rem;
+        padding: 1.8rem 2rem;
+        background: #f7efe3;
+        border-radius: 24px;
+        border-left: 6px solid #8b6f4c;
+        font-size: 1.25rem;
+        line-height: 1.6;
+        color: #1d3737;
+        box-shadow: inset 0 2px 4px #f1ebdd;
+        position: relative;
+        z-index: 2;
+        animation: fadeIn 0.3s ease;
+      }
+
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-5px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      #prog:checked ~ .prog-content,
+      #web:checked ~ .web-content,
+      #tools:checked ~ .tools-content,
+      #sih:checked ~ .sih-content,
+      #origami:checked ~ .origami-content,
+      #democracy:checked ~ .democracy-content {
+        display: block;
+      }
+
+      .project-detail {
+        background: #f7efe3;
+        padding: 1.8rem 2.2rem;
+        border-radius: 20px;
+        border-left: 6px solid #8b6f4c;
+        margin-top: 1.2rem;
+        transition: transform 0.2s ease, box-shadow 0.3s ease,
+          border-color 0.3s ease;
+      }
+
+      .project-detail:hover {
+        transform: scale(1.01);
+        box-shadow: 0 0 15px rgba(139, 111, 76, 0.3);
+        border-left-color: #8b6f4c;
+      }
+
+      .project-detail h4 {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #8b6f4c;
+        margin-bottom: 0.5rem;
+      }
+
+      .project-detail p {
+        font-size: 1.2rem;
+        margin-top: 0.6rem;
+      }
+
+      .contact-line {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 1.4rem;
+        margin: 1rem 0;
+        transition: transform 0.2s ease, text-shadow 0.3s ease;
+      }
+
+      .contact-line:hover {
+        transform: translateX(5px);
+        color: #8b6f4c;
+        text-shadow: 0 0 8px rgba(139, 111, 76, 0.3);
+      }
+
+      .contact-icon {
+        font-size: 2rem;
+        width: 2.5rem;
+        text-align: center;
+        color: #8b6f4c;
+        transition: transform 0.2s ease, filter 0.3s ease;
+      }
+
+      .contact-line:hover .contact-icon {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 4px #8b6f4c);
+      }
+
+      hr {
+        border: none;
+        border-top: 1px dashed #c6ad82;
+        margin: 0.5rem 0;
+      }
+
+      /* responsive */
+      @media (max-width: 800px) {
+        nav {
+          flex-direction: column;
+          gap: 0.5rem;
+          margin: 1rem 1rem 0 1rem;
+          padding: 1rem;
+        }
+
+        .nav-links {
+          gap: 1.2rem;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        section {
+          margin: 1rem 1rem;
+          padding: 2rem 1.5rem;
+        }
+
+        .profile-container {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .workspace-svg {
+          margin-top: 1rem;
+          max-width: 240px;
+        }
+
+        .section-content {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .section-image {
+          margin-top: 1rem;
+          max-width: 180px;
+        }
+
+        .summary {
+          max-width: 100%;
+        }
+
+        .button-cluster label {
+          padding: 0.6rem 1.2rem;
+          font-size: 1rem;
+        }
+
+        .step-title {
+          font-size: 1.8rem;
+        }
+
+        .home-name {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .button-cluster {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .button-cluster label {
+          text-align: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- scattered background computers -->
+    <div class="computer-ghost c1">💻</div>
+    <div class="computer-ghost c2">🖥️</div>
+    <div class="computer-ghost c3">📱</div>
+    <div class="computer-ghost c4">⌨️</div>
+    <div class="computer-ghost c5">🖱️</div>
+    <div class="computer-ghost c6">💾</div>
+    <div class="computer-ghost c7">🖥️</div>
+    <div class="computer-ghost c8">💻</div>
+
+    <div class="content-wrap">
+      <!-- navigation with animated emojis -->
+      <nav>
+        <div class="logo">AKANSHIA P</div>
+        <ul class="nav-links">
+          <li>
+            <a href="#profile"><span class="nav-emoji"></span> Profile</a>
+          </li>
+          <li>
+            <a href="#skill"><span class="nav-emoji"></span> Skill</a>
+          </li>
+          <li>
+            <a href="#achievement"
+              ><span class="nav-emoji"></span> Achievement</a
+            >
+          </li>
+          <li>
+            <a href="#project"><span class="nav-emoji"></span> Project</a>
+          </li>
+          <li>
+            <a href="#contact"><span class="nav-emoji"></span> Contact</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Profile section (existing) -->
+      <section id="profile">
+        <div class="section-computer sc1">🖥️</div>
+        <div class="section-computer sc2">💻</div>
+        <div class="step-head">
+          <span class="step-number">1</span>
+          <span class="step-title"> Profile</span>
+        </div>
+        <div class="profile-container">
+          <div class="profile-text">
+            <div class="home-name">Akanshia <span>P</span></div>
+            <div class="summary">
+              Motivated computer science student with a foundation in C, C++,
+              Java, Python (basics) and web technologies (HTML, CSS). Passionate
+              about AI‑driven problem solving and immersive VR training systems.
+              Quick learner, team player, and detail oriented.
+            </div>
+          </div>
+          <div class="workspace-svg">
+            <svg
+              viewBox="0 0 200 140"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- desk surface -->
+              <rect
+                x="10"
+                y="80"
+                width="180"
+                height="20"
+                rx="4"
+                fill="#f7efe3"
+                stroke="#8b6f4c"
+                stroke-width="2"
+              />
+              <!-- monitor stand -->
+              <rect
+                x="70"
+                y="60"
+                width="60"
+                height="20"
+                fill="#8b6f4c"
+                rx="3"
+              />
+              <!-- monitor screen -->
+              <rect
+                x="50"
+                y="20"
+                width="100"
+                height="60"
+                rx="8"
+                fill="#d9efe9"
+                stroke="#8b6f4c"
+                stroke-width="2.5"
+              />
+              <!-- screen lines -->
+              <line
+                x1="70"
+                y1="35"
+                x2="130"
+                y2="35"
+                stroke="#8b6f4c"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                x1="70"
+                y1="45"
+                x2="120"
+                y2="45"
+                stroke="#8b6f4c"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                x1="70"
+                y1="55"
+                x2="110"
+                y2="55"
+                stroke="#8b6f4c"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="140"
+                cy="45"
+                r="5"
+                fill="#8b6f4c"
+                fill-opacity="0.3"
+                stroke="#8b6f4c"
+                stroke-width="1.5"
+              />
+              <!-- keyboard -->
+              <rect
+                x="30"
+                y="88"
+                width="60"
+                height="12"
+                rx="4"
+                fill="#8b6f4c"
+                fill-opacity="0.2"
+                stroke="#8b6f4c"
+                stroke-width="1.5"
+              />
+              <!-- coffee mug -->
+              <rect
+                x="130"
+                y="70"
+                width="18"
+                height="22"
+                rx="4"
+                fill="#f7efe3"
+                stroke="#8b6f4c"
+                stroke-width="2"
+              />
+              <circle
+                cx="139"
+                cy="75"
+                r="3"
+                fill="#8b6f4c"
+                fill-opacity="0.2"
+                stroke="#8b6f4c"
+                stroke-width="1"
+              />
+              <path
+                d="M148 76 L154 72 L154 82 L148 78"
+                fill="#f7efe3"
+                stroke="#8b6f4c"
+                stroke-width="1.5"
+              />
+              <!-- plant -->
+              <rect
+                x="160"
+                y="80"
+                width="16"
+                height="18"
+                rx="3"
+                fill="#8b6f4c"
+                fill-opacity="0.3"
+                stroke="#8b6f4c"
+                stroke-width="1.5"
+              />
+              <circle
+                cx="168"
+                cy="70"
+                r="8"
+                fill="#8b6f4c"
+                fill-opacity="0.15"
+                stroke="#8b6f4c"
+                stroke-width="1.5"
+              />
+              <path
+                d="M160 70 Q168 60, 176 70"
+                stroke="#8b6f4c"
+                stroke-width="1.5"
+                fill="none"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills section with image -->
+      <section id="skill">
+        <div class="section-computer sc3">⌨️</div>
+        <div class="section-computer sc4">🖱️</div>
+        <div class="step-head">
+          <span class="step-number">2</span>
+          <span class="step-title"> Skills</span>
+        </div>
+        <div class="section-content">
+          <div class="main-content">
+            <div class="button-cluster">
+              <input type="radio" name="skillGroup" id="prog" />
+              <label for="prog">Programming Languages</label>
+              <input type="radio" name="skillGroup" id="web" />
+              <label for="web">Web Technologies</label>
+              <input type="radio" name="skillGroup" id="tools" />
+              <label for="tools">Tools & Software</label>
+              <div class="info-box prog-content">
+                <strong style="color: #8b6f4c"
+                  >C, C++, Java, Python (Basics)</strong
+                >
+                — solid foundation.
+              </div>
+              <div class="info-box web-content">
+                <strong style="color: #8b6f4c">HTML, CSS</strong> — semantic,
+                responsive, modern design.
+              </div>
+              <div class="info-box tools-content">
+                <strong style="color: #8b6f4c">Word, Excel, PowerPoint</strong>
+                — proficient.
+              </div>
+            </div>
+          </div>
+          <div class="section-image">
+            <svg
+              viewBox="0 0 120 120"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- monitor -->
+              <rect
+                x="20"
+                y="20"
+                width="80"
+                height="60"
+                rx="8"
+                fill="#d9efe9"
+                stroke="#8b6f4c"
+                stroke-width="3"
+              />
+              <!-- screen code lines -->
+              <line
+                x1="35"
+                y1="40"
+                x2="65"
+                y2="40"
+                stroke="#8b6f4c"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <line
+                x1="35"
+                y1="50"
+                x2="75"
+                y2="50"
+                stroke="#8b6f4c"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <line
+                x1="35"
+                y1="60"
+                x2="55"
+                y2="60"
+                stroke="#8b6f4c"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <!-- monitor stand -->
+              <rect
+                x="50"
+                y="80"
+                width="20"
+                height="15"
+                fill="#8b6f4c"
+                rx="3"
+              />
+              <!-- base -->
+              <rect x="40" y="95" width="40" height="5" fill="#8b6f4c" rx="2" />
+              <!-- brackets for code look -->
+              <text
+                x="85"
+                y="55"
+                font-family="monospace"
+                font-size="20"
+                fill="#8b6f4c"
+                font-weight="bold"
+              >
+                {}
+              </text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements section with image -->
+      <section id="achievement">
+        <div class="section-computer sc5">📱</div>
+        <div class="section-computer sc6">💾</div>
+        <div class="step-head">
+          <span class="step-number">3</span>
+          <span class="step-title"> Achievements</span>
+        </div>
+        <div class="section-content">
+          <div class="main-content">
+            <div class="button-cluster">
+              <input type="radio" name="achGroup" id="sih" />
+              <label for="sih">Smart India Hackathon</label>
+              <input type="radio" name="achGroup" id="origami" />
+              <label for="origami">Origami Record</label>
+              <input type="radio" name="achGroup" id="democracy" />
+              <label for="democracy">Democracy Initiative</label>
+              <div class="info-box sih-content">
+                Participated in
+                <strong>Smart India Hackathon (Sept 17)</strong> at Government
+                College of Engineering, Salem.
+              </div>
+              <div class="info-box origami-content">
+                Contributed to a
+                <strong
+                  >World Record for the Largest Display of Origami Doves for
+                  Peace</strong
+                >.
+              </div>
+              <div class="info-box democracy-content">
+                Participated in a
+                <strong>World Record initiative supporting Democracy</strong> —
+                fingerprint impressions.
+              </div>
+            </div>
+          </div>
+          <div class="section-image">
+            <svg
+              viewBox="0 0 120 120"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- trophy cup -->
+              <path
+                d="M40 30 L40 60 Q40 70 50 70 L70 70 Q80 70 80 60 L80 30"
+                stroke="#8b6f4c"
+                stroke-width="3"
+                fill="#f7efe3"
+              />
+              <!-- cup base -->
+              <rect x="45" y="70" width="30" height="8" fill="#8b6f4c" rx="2" />
+              <rect x="50" y="78" width="20" height="6" fill="#8b6f4c" rx="2" />
+              <!-- handles -->
+              <circle
+                cx="35"
+                cy="50"
+                r="8"
+                stroke="#8b6f4c"
+                stroke-width="2.5"
+                fill="none"
+              />
+              <circle
+                cx="85"
+                cy="50"
+                r="8"
+                stroke="#8b6f4c"
+                stroke-width="2.5"
+                fill="none"
+              />
+              <!-- star on top -->
+              <path
+                d="M60 20 L63 27 L71 27 L65 32 L68 40 L60 35 L52 40 L55 32 L49 27 L57 27 Z"
+                fill="#8b6f4c"
+                fill-opacity="0.3"
+                stroke="#8b6f4c"
+                stroke-width="1.5"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Project section with image -->
+      <section id="project">
+        <div class="section-computer sc1">🖥️</div>
+        <div class="section-computer sc3">⌨️</div>
+        <div class="step-head">
+          <span class="step-number">4</span>
+          <span class="step-title"> Ongoing Project</span>
+        </div>
+        <div class="section-content">
+          <div class="main-content">
+            <div class="project-detail">
+              <h4>VR based basic training for fire and rescue</h4>
+              <p>
+                <strong>context</strong> — real-world emergency training is
+                dangerous and expensive.
+              </p>
+              <p>► to enable repeatable and cost‑effective training</p>
+              <p>
+                ► train to use different extinguishers for different classes of
+                fire
+              </p>
+              <p style="margin-top: 0.8rem">
+                Immersive VR simulation with realistic scenarios.
+              </p>
+            </div>
+          </div>
+          <div class="section-image">
+            <svg
+              viewBox="0 0 120 120"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- VR headset base -->
+              <rect
+                x="25"
+                y="40"
+                width="70"
+                height="30"
+                rx="15"
+                fill="#f7efe3"
+                stroke="#8b6f4c"
+                stroke-width="3"
+              />
+              <!-- lenses -->
+              <circle
+                cx="45"
+                cy="55"
+                r="8"
+                fill="#d9efe9"
+                stroke="#8b6f4c"
+                stroke-width="2"
+              />
+              <circle
+                cx="75"
+                cy="55"
+                r="8"
+                fill="#d9efe9"
+                stroke="#8b6f4c"
+                stroke-width="2"
+              />
+              <!-- head strap -->
+              <path
+                d="M25 45 L10 30 L15 25 L30 40"
+                stroke="#8b6f4c"
+                stroke-width="2.5"
+                fill="none"
+              />
+              <path
+                d="M95 45 L110 30 L105 25 L90 40"
+                stroke="#8b6f4c"
+                stroke-width="2.5"
+                fill="none"
+              />
+              <!-- fire flame (abstract) -->
+              <path
+                d="M60 90 L55 80 Q60 70 65 80 L60 90"
+                fill="#8b6f4c"
+                fill-opacity="0.3"
+                stroke="#8b6f4c"
+                stroke-width="2"
+              />
+              <path
+                d="M60 82 L57 75 Q60 68 63 75 L60 82"
+                fill="#8b6f4c"
+                fill-opacity="0.5"
+                stroke="#8b6f4c"
+                stroke-width="1.5"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact section with image -->
+      <section id="contact">
+        <div class="section-computer sc4">🖱️</div>
+        <div class="section-computer sc6">💾</div>
+        <div class="step-head">
+          <span class="step-number">5</span>
+          <span class="step-title"> Contact</span>
+        </div>
+        <div class="section-content">
+          <div class="main-content">
+            <div class="contact-line">
+              <span class="contact-icon"></span> Chengalpattu, Tamil Nadu
+            </div>
+            <div class="contact-line">
+              <span class="contact-icon"></span> akanshia.p888@gmail.com
+            </div>
+            <hr />
+            <p style="font-size: 1.1rem; color: #4a6a6a; margin-top: 0.5rem">
+              — available for opportunities —
+            </p>
+          </div>
+          <div class="section-image">
+            <svg
+              viewBox="0 0 120 120"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- envelope base -->
+              <rect
+                x="20"
+                y="35"
+                width="80"
+                height="50"
+                rx="5"
+                fill="#f7efe3"
+                stroke="#8b6f4c"
+                stroke-width="3"
+              />
+              <!-- envelope flap -->
+              <path
+                d="M20 35 L60 60 L100 35"
+                stroke="#8b6f4c"
+                stroke-width="3"
+                fill="none"
+              />
+              <!-- lines (simulated address) -->
+              <line
+                x1="35"
+                y1="50"
+                x2="55"
+                y2="50"
+                stroke="#8b6f4c"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                x1="35"
+                y1="60"
+                x2="70"
+                y2="60"
+                stroke="#8b6f4c"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                x1="35"
+                y1="70"
+                x2="50"
+                y2="70"
+                stroke="#8b6f4c"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <!-- tiny phone icon -->
+              <circle
+                cx="80"
+                cy="70"
+                r="8"
+                stroke="#8b6f4c"
+                stroke-width="2"
+                fill="none"
+              />
+              <line
+                x1="80"
+                y1="66"
+                x2="80"
+                y2="74"
+                stroke="#8b6f4c"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
